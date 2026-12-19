@@ -20,8 +20,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .msg{position:absolute;inset:0;display:grid;place-items:center}
 .cap{padding:14px 18px 18px;min-height:100px}
 h2{font-size:21px;line-height:1.2;margin:0 0 2px}
-.wide{grid-column:1/-1}.wide .view{height:86vh;min-height:560px}
-@media(max-width:760px){main{grid-template-columns:1fr}.view{height:62vh;min-height:360px}.wide .view{height:78vh;min-height:460px}.cap{min-height:0}}
+.wide{grid-column:1/-1}
+.comic{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}.comic .stage{grid-column:2}
+.note{margin:0;max-width:230px;font-size:1.15rem;line-height:1.45;border-left:4px solid #f2b21b;padding-left:16px}.note b{font-size:1.5rem}
+@media(max-width:1000px){.comic{display:block}.note{max-width:none;margin:14px 18px 0}}
+.stage{position:relative;aspect-ratio:2/3;width:min(100vw - 60px,calc(94vh*2/3));margin:0 auto;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none}
+.stage:active{cursor:grabbing}.stage img{position:absolute;left:0;top:0;width:100%;pointer-events:none}.stage .front{top:auto;bottom:0}
+.stage canvas{pointer-events:none;filter:drop-shadow(2px 0 0 #000) drop-shadow(-2px 0 0 #000) drop-shadow(0 2px 0 #000) drop-shadow(0 -2px 0 #000) drop-shadow(1.3px -.6px 0 #dfe5f5)}
+.stage i{position:absolute;left:12%;width:76%;top:71%;height:7.5%;background:radial-gradient(closest-side,rgba(0,0,0,.95),rgba(0,0,0,.75) 55%,transparent)}
+.stage .msg{color:#efe6d2}
+@media(max-width:760px){main{grid-template-columns:1fr}.view{height:62vh;min-height:360px}.cap{min-height:0}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
@@ -37,8 +45,9 @@ h2{font-size:21px;line-height:1.2;margin:0 0 2px}
 <div class="cap"><h2>Version 1: painted</h2><p>Dark gunmetal grey with war marks.</p></div></section>
 <section><div class="view" data-src="stage-painted.glb"><p class="msg">Loading</p></div>
 <div class="cap"><h2>Version 2: painted</h2><p>Dark gunmetal grey with war marks.</p></div></section>
-<section class="wide"><div class="view" data-src="hero.glb" data-tall><p class="msg">Loading</p></div>
-<div class="cap"><h2>The hero from the cover</h2><p>First 3D version, wearing the painted mask.</p></div></section>
+<section class="wide"><div class="comic"><div class="stage" id="cover"><img src="cover-back.jpg" alt="TakeHeart Comics issue 1 cover, city at night"><i></i><canvas></canvas><img class="front" src="cover-front.webp" alt=""><p class="msg">Loading</p></div>
+<p class="note"><b>He turns.</b><br>Drag him left or right to see him from every side.</p></div>
+<div class="cap"><h2>Issue 1 cover in 3D</h2></div></section>
 </main>
 <script type="module">
 import * as THREE from 'three';
@@ -62,16 +71,12 @@ for (const el of document.querySelectorAll('.view')) {
     let size = () => {
       const w = el.clientWidth, h = el.clientHeight; r.setSize(w, h, false); cam.aspect = w / h;
       const d = Math.max(620, 440 / cam.aspect);
-      if (!cam.position.lengthSq()) cam.position.set('tall' in el.dataset ? -.28 : -.72, .02, 1);
+      if (!cam.position.lengthSq()) cam.position.set(-.72, .02, 1);
       cam.position.setLength(d); cam.updateProjectionMatrix();
     };
     size(); new ResizeObserver(size).observe(el);
     const load = () => new GLTFLoader().load(el.dataset.src, g => {
       g.scene.traverse(o => { if (o.material) o.material.side = THREE.DoubleSide; });
-      if ('tall' in el.dataset) {      // full figure: size and centre it like the masks
-        const b = new THREE.Box3().setFromObject(g.scene), k = 270 / (b.max.y - b.min.y);
-        g.scene.scale.multiplyScalar(k); g.scene.position.sub(b.getCenter(new THREE.Vector3()).multiplyScalar(k));
-      }
       scene.add(g.scene); msg.remove();
     }, undefined, () => { msg.textContent = 'The model did not load. Refresh to try again.'; });
     const draw = () => { c.update(); r.render(scene, cam); };
@@ -79,6 +84,48 @@ for (const el of document.querySelectorAll('.view')) {
     near.observe(el);
     new IntersectionObserver(e => r.setAnimationLoop(e[e.length - 1].isIntersecting ? draw : null)).observe(el);
   } catch (e) { msg.textContent = 'This browser cannot show 3D.'; }
+}
+
+{ // the cover: still scene, 3D hero in his spot, low camera like the drawing
+  const el = document.getElementById('cover'), msg = el.querySelector('.msg');
+  const START = -.36, TOP = 24, FEET = 1179, MID = 506;          // pose, and where he stands on the 1024 x 1536 cover
+  const build = () => {
+    const r = new THREE.WebGLRenderer({canvas: el.querySelector('canvas'), antialias: true, alpha: true});
+    r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 2 / 3, 1, 4000), lean = new THREE.Group(), spin = new THREE.Group();
+    scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .28;
+    for (const [c, i, x, y, z] of [[0xfff0d8, 2.3, -250, 260, 420], [0xbfd0ff, 4.5, 380, 420, -320], [0x4a6cff, 1.2, -400, 80, -200]]) {
+      const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); }
+    lean.add(spin); scene.add(lean); lean.rotation.z = .035;
+    cam.position.set(0, 38, 330); cam.lookAt(0, 118, 0); cam.updateMatrixWorld();
+    const fit = new THREE.Matrix4(); let ang = START, vel = 0, down = null, live = false, seen = true;
+    const draw = () => { spin.rotation.y = ang; r.render(scene, cam); };
+    const tick = () => { if (down === null) { ang += vel; vel *= .94; } draw(); if (seen && (down !== null || Math.abs(vel) > .0004)) requestAnimationFrame(tick); else live = false; };
+    const wake = () => { if (!live) { live = true; requestAnimationFrame(tick); } };
+    const size = () => { r.setSize(el.clientWidth, el.clientHeight, false); cam.updateProjectionMatrix(); cam.projectionMatrix.premultiply(fit); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); draw(); };
+    new GLTFLoader().load('hero.glb', g => {
+      const b = new THREE.Box3().setFromObject(g.scene), k = 270 / (b.max.y - b.min.y), m = b.getCenter(new THREE.Vector3());
+      const face = [], neck = new THREE.Group(), fb = new THREE.Box3(); g.scene.traverse(o => { if (o.isMesh && /^(painted|heart)/.test(o.name)) face.push(o); });
+      face.forEach(o => fb.expandByObject(o)); fb.getCenter(neck.position); g.scene.add(neck); g.scene.updateMatrixWorld(true);
+      face.forEach(o => neck.attach(o)); neck.rotation.x = .34; neck.position.z += .016; neck.position.y += .004;      // he looks down at you, like the cover
+      const blob = (to, c, x, y, z, a, b2, d) => { const q = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), new THREE.MeshBasicMaterial({color: c})); q.position.set(x, y, z); q.scale.set(a, b2, d); to.add(q); };
+      blob(neck, 0x020203, 0, -.004, -.022, .056, .070, .040);           // dark head behind the mask
+      blob(g.scene, 0x03091f, 0, .13, .02, .09, .09, .05);               // shirt lining, hides a pinhole on the chest
+      g.scene.scale.multiplyScalar(k); g.scene.position.set(-m.x * k, -b.min.y * k, -m.z * k); spin.add(g.scene); spin.rotation.y = START; scene.updateMatrixWorld(true);
+      g.scene.traverse(o => { const q = o.material; if (q && q.normalMap) { q.color.setScalar(1.6); q.envMapIntensity = 1.5; } });      // lift the mask out of the hood's shade
+      let x0 = 9, x1 = -9, y0 = 9, y1 = -9; const v = new THREE.Vector3();           // where he lands on screen, then move him onto the drawing
+      g.scene.traverse(o => { if (o.isMesh) { const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 7) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld).project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } } });
+      const ny = y => 1 - 2 * y / 1536, f = (ny(TOP) - ny(FEET)) / (y1 - y0);
+      fit.makeScale(f, f, 1).setPosition(2 * MID / 1024 - 1 - f * (x0 + x1) / 2, ny(FEET) - f * y0, 0);
+      msg.remove(); size(); new ResizeObserver(size).observe(el); window.turnHero = a => { ang = a; draw(); };
+    }, undefined, () => { msg.textContent = 'The model did not load. Refresh to try again.'; });
+    el.addEventListener('pointerdown', e => { down = e.clientX; vel = 0; el.setPointerCapture(e.pointerId); wake(); });
+    el.addEventListener('pointermove', e => { if (down === null) return; vel = (e.clientX - down) * .009; ang += vel; down = e.clientX; });
+    for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => { down = null; wake(); });
+    new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; }).observe(el);
+  };
+  const near = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { near.disconnect(); try { build(); } catch (x) { msg.textContent = 'This browser cannot show 3D.'; } } }, {rootMargin: '600px'});
+  near.observe(el);
 }
 </script>
 </body>
