@@ -20,7 +20,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .msg{position:absolute;inset:0;display:grid;place-items:center}
 .cap{padding:14px 18px 18px;min-height:100px}
 h2{font-size:21px;line-height:1.2;margin:0 0 2px}
-@media(max-width:760px){main{grid-template-columns:1fr}.view{height:62vh;min-height:360px}.cap{min-height:0}}
+.wide{grid-column:1/-1}.wide .view{height:86vh;min-height:560px}
+@media(max-width:760px){main{grid-template-columns:1fr}.view{height:62vh;min-height:360px}.wide .view{height:78vh;min-height:460px}.cap{min-height:0}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 </head>
@@ -36,6 +37,8 @@ h2{font-size:21px;line-height:1.2;margin:0 0 2px}
 <div class="cap"><h2>Version 1: painted</h2><p>Dark gunmetal grey with war marks.</p></div></section>
 <section><div class="view" data-src="stage-painted.glb"><p class="msg">Loading</p></div>
 <div class="cap"><h2>Version 2: painted</h2><p>Dark gunmetal grey with war marks.</p></div></section>
+<section class="wide"><div class="view" data-src="hero.glb" data-tall><p class="msg">Loading</p></div>
+<div class="cap"><h2>The hero from the cover</h2><p>First 3D version, wearing the painted mask.</p></div></section>
 </main>
 <script type="module">
 import * as THREE from 'three';
@@ -59,12 +62,16 @@ for (const el of document.querySelectorAll('.view')) {
     let size = () => {
       const w = el.clientWidth, h = el.clientHeight; r.setSize(w, h, false); cam.aspect = w / h;
       const d = Math.max(620, 440 / cam.aspect);
-      if (!cam.position.lengthSq()) cam.position.set(-.72, .02, 1);
+      if (!cam.position.lengthSq()) cam.position.set('tall' in el.dataset ? -.28 : -.72, .02, 1);
       cam.position.setLength(d); cam.updateProjectionMatrix();
     };
     size(); new ResizeObserver(size).observe(el);
     const load = () => new GLTFLoader().load(el.dataset.src, g => {
       g.scene.traverse(o => { if (o.material) o.material.side = THREE.DoubleSide; });
+      if ('tall' in el.dataset) {      // full figure: size and centre it like the masks
+        const b = new THREE.Box3().setFromObject(g.scene), k = 270 / (b.max.y - b.min.y);
+        g.scene.scale.multiplyScalar(k); g.scene.position.sub(b.getCenter(new THREE.Vector3()).multiplyScalar(k));
+      }
       scene.add(g.scene); msg.remove();
     }, undefined, () => { msg.textContent = 'The model did not load. Refresh to try again.'; });
     const draw = () => { c.update(); r.render(scene, cam); };
