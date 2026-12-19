@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TakeHeart mask</title>
+<style>
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:#0b1020;color:#efe6d2;font:17px/1.5 system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1{font-size:30px;line-height:1.1;margin:0;padding:22px 20px 2px;text-align:center}
+p{margin:0}
+.hint{text-align:center;padding:0 20px 18px}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 16px 16px}
+section{min-width:0;display:flex;flex-direction:column;background:#141c36;border-radius:10px;overflow:hidden}
+.view{flex:1;min-height:440px;position:relative;cursor:grab}
+.view:active{cursor:grabbing}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.msg{position:absolute;inset:0;display:grid;place-items:center}
+.cap{padding:14px 18px 18px;min-height:116px}
+h2{font-size:21px;line-height:1.2;margin:0 0 2px}
+@media(max-width:760px){main{grid-template-columns:1fr}.view{flex:none;height:62vh;min-height:360px}.cap{min-height:0}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<h1>TakeHeart mask</h1>
+<p class="hint">Drag to turn it.</p>
+<main>
+<section><div class="view" data-src="classic.glb"><p class="msg">Loading</p></div>
+<div class="cap"><h2>Version 1: from the art</h2><p>Hourglass shaped like the drawing.</p></div></section>
+<section><div class="view" data-src="stage.glb"><p class="msg">Loading</p></div>
+<div class="cap"><h2>Version 2: for the stage</h2><p>Same mask. Wider middle on the hourglass for rapping, flatter frame for the mic, lighter to wear.</p></div></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './lib/OrbitControls.js';
+import {GLTFLoader} from './lib/GLTFLoader.js';
+import {RoomEnvironment} from './lib/RoomEnvironment.js';
+for (const el of document.querySelectorAll('.view')) {
+  const msg = el.querySelector('.msg');
+  try {
+    const r = new THREE.WebGLRenderer({antialias: true, alpha: true});
+    r.setPixelRatio(Math.min(devicePixelRatio, 2));
+    r.toneMapping = THREE.ACESFilmicToneMapping;
+    el.append(r.domElement);
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(28, 1, 10, 4000);
+    scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+    scene.environmentIntensity = .55;
+    const key = new THREE.DirectionalLight(0xfff1dc, 2.6); key.position.set(-300, 350, 450); scene.add(key);
+    const c = new OrbitControls(cam, r.domElement);
+    c.enablePan = false; c.enableZoom = false; c.enableDamping = true;
+    r.domElement.style.touchAction = 'pan-y';
+    let size = () => {
+      const w = el.clientWidth, h = el.clientHeight; r.setSize(w, h, false); cam.aspect = w / h;
+      const d = Math.max(620, 440 / cam.aspect);
+      if (!cam.position.lengthSq()) cam.position.set(-.42, .08, 1);
+      cam.position.setLength(d); cam.updateProjectionMatrix();
+    };
+    size(); new ResizeObserver(size).observe(el);
+    new GLTFLoader().load(el.dataset.src, g => {
+      g.scene.traverse(o => { if (o.material) o.material.side = THREE.DoubleSide; });
+      scene.add(g.scene); msg.remove();
+    }, undefined, () => { msg.textContent = 'The model did not load. Refresh to try again.'; });
+    r.setAnimationLoop(() => { c.update(); r.render(scene, cam); });
+  } catch (e) { msg.textContent = 'This browser cannot show 3D.'; }
+}
+</script>
+</body>
+</html>
