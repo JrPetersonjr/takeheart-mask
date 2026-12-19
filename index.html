@@ -29,7 +29,7 @@ h2{font-size:21px;line-height:1.2;margin:0 0 2px}
 <p class="hint">Drag to turn it.</p>
 <main>
 <section><div class="view" data-src="classic.glb"><p class="msg">Loading</p></div>
-<div class="cap"><h2>Version 1: from the art</h2><p>Hourglass shaped like the drawing.</p></div></section>
+<div class="cap"><h2>Version 1: from the art</h2><p>Hourglass shaped like the drawing. The face section is its own layer that snaps on over the jaw.</p></div></section>
 <section><div class="view" data-src="stage.glb"><p class="msg">Loading</p></div>
 <div class="cap"><h2>Version 2: for the stage</h2><p>Same mask. Wider middle on the hourglass for rapping, flatter frame for the mic, lighter to wear.</p></div></section>
 <section><div class="view" data-src="classic-painted.glb"><p class="msg">Loading</p></div>
@@ -59,7 +59,7 @@ for (const el of document.querySelectorAll('.view')) {
     let size = () => {
       const w = el.clientWidth, h = el.clientHeight; r.setSize(w, h, false); cam.aspect = w / h;
       const d = Math.max(620, 440 / cam.aspect);
-      if (!cam.position.lengthSq()) cam.position.set(-.42, .08, 1);
+      if (!cam.position.lengthSq()) cam.position.set(-.72, .02, 1);
       cam.position.setLength(d); cam.updateProjectionMatrix();
     };
     size(); new ResizeObserver(size).observe(el);
