@@ -1,0 +1,844 @@
+{
+  "format": "takeheart-comic/1",
+  "title": "DETENTION OF THE MIND",
+  "subtitle": "The Last Honest MC",
+  "series": "TAKEHEART COMICS",
+  "issue": 1,
+  "source": "Origin story written by Johnny (TAKEHEART universe). Captions are his text, in order.",
+  "page_size": {
+    "width": 1024,
+    "height": 1536,
+    "note": "Same 2:3 size as the existing cover."
+  },
+  "characters": {
+    "TAKEHEART": {
+      "model": "hero.glb",
+      "look": "Midnight-blue battle armor disguised as streetwear, hood. Mask marked by a broken black heart and the letter T."
+    },
+    "TAKEHEART (before the mask)": {
+      "model": null,
+      "look": "Same build in a plain hoodie. Face always kept in shadow, since his face isn't designed yet."
+    },
+    "Opponent": {
+      "model": null,
+      "look": "Generic battle rappers. Silhouettes or invented faces, never real artists."
+    }
+  },
+  "pose_note": "Pose names are plain-English placeholders. Map them to the comic creator's own preset names once the local crew reports them (task COMIC01).",
+  "cover": {
+    "page": 0,
+    "layout": "cover",
+    "art": {
+      "background": "cover-back.jpg",
+      "foreground": "cover-front.webp",
+      "hero": "hero.glb",
+      "note": "Use the existing Issue 1 cover from the repo's 3D cover page: city at night, low camera, TAKEHEART looking down at the reader."
+    },
+    "text": {
+      "masthead": "TAKEHEART COMICS • ISSUE #001",
+      "title": "DETENTION OF THE MIND",
+      "subtitle": "The Last Honest MC",
+      "kicker": "ORIGIN STORY • THE TAKEHEART UNIVERSE"
+    }
+  },
+  "pages": [
+    {
+      "page": 1,
+      "chapter": "Prologue",
+      "layout": "splash",
+      "panels": [
+        {
+          "id": "p01-1",
+          "shot": "wide, low angle",
+          "description": "A ruined city skyline under a dying moon. One radio tower still stands, broadcasting rings of sound outward across the sky like ripples. No people visible.",
+          "caption": [
+            "The world didn't end with a nuclear explosion.",
+            "It ended with a frequency."
+          ],
+          "sfx": [
+            "hmmmmmmmmm"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "chapter": "Prologue",
+      "layout": "tiers-4",
+      "panels": [
+        {
+          "id": "p02-1",
+          "shot": "medium",
+          "description": "Crowds in a street, earbuds and phones glowing, eyes glazed. The frequency rings pass through their heads.",
+          "caption": [
+            "A virus spread across the airwaves, infecting the minds of millions and slowly destroying the art of hip-hop."
+          ]
+        },
+        {
+          "id": "p02-2",
+          "shot": "close",
+          "description": "A lyric sheet: the words dissolving into scribbles and static as we watch.",
+          "caption": [
+            "Lyrics became meaningless. Originality became extinct.",
+            "Substance was replaced with noise."
+          ]
+        },
+        {
+          "id": "p02-3",
+          "shot": "wide",
+          "description": "A record label tower rebuilt as a factory. Conveyor belts carry identical artists in plastic packaging, barcodes on their necks.",
+          "caption": [
+            "Record labels became factories, artists became products,"
+          ]
+        },
+        {
+          "id": "p02-4",
+          "shot": "medium",
+          "description": "A giant microphone bolted shut with a padlock, wired into a speaker that points down at a crowd.",
+          "caption": [
+            "and the culture that once gave a voice to the voiceless became a machine designed to silence anyone who refused to follow orders."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "chapter": "Prologue",
+      "layout": "tiers-3",
+      "panels": [
+        {
+          "id": "p03-1",
+          "shot": "wide",
+          "description": "The broadcast tower close up. The words THE MUMBLE VIRUS form out of the sound waves themselves, as a title.",
+          "caption": [
+            "They called it THE MUMBLE VIRUS."
+          ]
+        },
+        {
+          "id": "p03-2",
+          "shot": "medium",
+          "description": "Flashback tint (warmer colour). A small underground club before the collapse. A lone figure on stage, back to us, mic in hand.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "mic_low_back_to_camera",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "But before the collapse, there was a different kind of MC."
+          ]
+        },
+        {
+          "id": "p03-3",
+          "shot": "close",
+          "description": "The figure half turned, face hidden in the hood's shadow. Only the mic and his hand catch the light.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "hood_turn_three_quarter",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "His name was TAKEHEART."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "chapter": "Chapter 1",
+      "layout": "tiers-3",
+      "panels": [
+        {
+          "id": "p04-1",
+          "shot": "wide",
+          "description": "Chapter title over a cramped bedroom: crates of records, notebooks, a cheap mic taped to a lamp.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "sit_writing_notebook",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "TAKEHEART didn't come from privilege.",
+            "He came from struggle, disappointment, rejection, and years of sharpening his craft in the shadows."
+          ]
+        },
+        {
+          "id": "p04-2",
+          "shot": "montage, 3 inset images",
+          "description": "Records stacked like textbooks; a battle on an old TV like a classroom; him mouthing along to a verse.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "lean_toward_screen",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "He grew up studying the greats. Their records were his textbooks.",
+            "Their battles were his classrooms."
+          ]
+        },
+        {
+          "id": "p04-3",
+          "shot": "close",
+          "description": "His hand gripping a microphone like a weapon, a light cutting across it.",
+          "caption": [
+            "Their words taught him that a microphone could be more powerful than a weapon and that a well-placed verse could shake an entire generation."
+          ]
+        }
+      ],
+      "chapter_title": "THE BETRAYAL"
+    },
+    {
+      "page": 5,
+      "chapter": "Chapter 1",
+      "layout": "wide-plus-2",
+      "panels": [
+        {
+          "id": "p05-1",
+          "shot": "wide",
+          "description": "Posters of legends on his wall, painted larger than life. He stands small in front of them.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "stand_looking_up",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "He idolized the legends.",
+            "He wanted to stand beside them, learn from them, and eventually earn his place among them."
+          ],
+          "note": "Legends shown as silhouettes or paintings. No real artists' likenesses."
+        },
+        {
+          "id": "p05-2",
+          "shot": "medium",
+          "description": "A staircase up to a gold throne at the top of an industry tower. He climbs toward it.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "climb_stairs",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "But the closer he got to the throne,"
+          ]
+        },
+        {
+          "id": "p05-3",
+          "shot": "medium",
+          "description": "Same throne, seen up close: rotten, cracked, wired with cables, executives crowding round it.",
+          "caption": [
+            "the uglier the kingdom became."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "chapter": "Chapter 1",
+      "layout": "grid-2x2-plus-wide",
+      "panels": [
+        {
+          "id": "p06-1",
+          "shot": "medium",
+          "description": "A legend he admired holding up his notebook page as their own, under spotlights.",
+          "caption": [
+            "The very people he admired deceived him.",
+            "Some stole his ideas."
+          ]
+        },
+        {
+          "id": "p06-2",
+          "shot": "medium",
+          "description": "A handshake in the foreground; behind his back, the other hand signs a contract with someone else.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "handshake",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "Others smiled in his face while working behind his back."
+          ]
+        },
+        {
+          "id": "p06-3",
+          "shot": "medium",
+          "description": "Gatekeepers in suits holding a heavy door shut while he knocks.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "knock_on_door",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "Industry gatekeepers refused to open doors, fearing that an independent voice with genuine ability might expose how artificial their entire system had become."
+          ]
+        },
+        {
+          "id": "p06-4",
+          "shot": "close",
+          "description": "An executive's desk. A stamp marked REJECTED over his demo.",
+          "caption": [
+            "He was told he wasn't marketable.",
+            "Too lyrical. Too different. Too difficult to control."
+          ]
+        },
+        {
+          "id": "p06-5",
+          "shot": "wide",
+          "description": "A line of identical, smiling, packaged artists. He stands apart at the end of the line, the only one not in a box.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "stand_apart_arms_down",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "They didn't want another great MC.",
+            "They wanted another obedient product."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "chapter": "Chapter 2",
+      "layout": "tiers-3",
+      "panels": [
+        {
+          "id": "p07-1",
+          "shot": "medium",
+          "description": "He crumples a rejection letter and feeds it into a magazine clip like a bullet.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "load_clip",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "Instead of surrendering, TAKEHEART turned every rejection into ammunition."
+          ]
+        },
+        {
+          "id": "p07-2",
+          "shot": "wide",
+          "description": "An underground battle circle in a basement or parking garage. A crowd in a ring. He steps in facing a line of opponents.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "step_into_circle",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "He entered the underground battlegrounds, challenging respected lyricists, established veterans, and legendary wordsmiths who believed his ambition exceeded his ability."
+          ]
+        },
+        {
+          "id": "p07-3",
+          "shot": "medium",
+          "description": "Mid battle: him and an opponent face to face, mics up, the crowd roaring.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "battle_point_at_opponent",
+              "look": "hoodie, face kept in shadow"
+            },
+            {
+              "name": "Opponent",
+              "pose": "battle_lean_in"
+            }
+          ],
+          "caption": [
+            "Every battle was a test of survival.",
+            "Every opponent represented another wall standing between him and greatness."
+          ],
+          "dialogue": [
+            {
+              "speaker": "TAKEHEART",
+              "text": "[Johnny's battle bars go here]"
+            }
+          ]
+        }
+      ],
+      "chapter_title": "THE BATTLEGROUND"
+    },
+    {
+      "page": 8,
+      "chapter": "Chapter 2",
+      "layout": "wide-plus-3",
+      "panels": [
+        {
+          "id": "p08-1",
+          "shot": "wide",
+          "description": "A record deal and a stack of cash on a table offered to him. He walks past it toward the circle.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "walk_past",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "He wasn't fighting for a record deal. He wasn't fighting for fame or validation.",
+            "He was fighting to prove that authenticity still had a pulse."
+          ]
+        },
+        {
+          "id": "p08-2",
+          "shot": "small",
+          "description": "An opponent laughing at him.",
+          "characters": [
+            {
+              "name": "Opponent",
+              "pose": "laugh"
+            }
+          ],
+          "caption": [
+            "Some opponents underestimated him."
+          ]
+        },
+        {
+          "id": "p08-3",
+          "shot": "small",
+          "description": "Another opponent backing away, sweating.",
+          "characters": [
+            {
+              "name": "Opponent",
+              "pose": "back_away"
+            }
+          ],
+          "caption": [
+            "Others feared what he represented."
+          ]
+        },
+        {
+          "id": "p08-4",
+          "shot": "medium",
+          "description": "Him alone after a battle, writing in his notebook under a bare bulb, knuckles taped.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "sit_writing_notebook",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "But every encounter sharpened his instincts, strengthened his pen, and hardened his heart.",
+            "He learned something along the way:",
+            "Legends aren't born from the people who acknowledge you. They're built by surviving the people who try to bury you."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "chapter": "Chapter 3",
+      "layout": "splash-plus-2",
+      "panels": [
+        {
+          "id": "p09-1",
+          "shot": "splash",
+          "description": "The collapse: the label towers glowing, frequency rings blanketing the city, crowds standing still, staring up.",
+          "caption": [
+            "Then came the collapse.",
+            "The Mumble Virus consumed the music industry. Genuine lyricism disappeared from mainstream culture."
+          ]
+        },
+        {
+          "id": "p09-2",
+          "shot": "medium",
+          "description": "Masked enforcers dragging an underground MC away, his notebook falling in the gutter.",
+          "caption": [
+            "The remaining underground artists were hunted, silenced, or corrupted by the new system."
+          ]
+        },
+        {
+          "id": "p09-3",
+          "shot": "wide",
+          "description": "Wasteland streets. Propaganda speakers on every pole. A label building now marked like a broadcast fortress.",
+          "caption": [
+            "Civilization crumbled beneath a generation that had forgotten how to think for itself.",
+            "The cities became wastelands. Radio towers broadcasted hypnotic frequencies. Record labels transformed into propaganda facilities, programming the minds of the surviving population."
+          ]
+        }
+      ],
+      "chapter_title": "THE APOCALYPSE"
+    },
+    {
+      "page": 10,
+      "chapter": "Chapter 3",
+      "layout": "tiers-4",
+      "panels": [
+        {
+          "id": "p10-1",
+          "shot": "wide",
+          "description": "His old bedroom, empty. Records gone, a single mic cable on the floor.",
+          "caption": [
+            "TAKEHEART disappeared."
+          ]
+        },
+        {
+          "id": "p10-2",
+          "shot": "medium, split",
+          "description": "Left: a wanted poster with DECEASED stamped on it. Right: a propaganda billboard with a figure in a hood, captioned as a convert.",
+          "caption": [
+            "Some believed he had been killed.",
+            "Others claimed he had surrendered and joined the new order."
+          ]
+        },
+        {
+          "id": "p10-3",
+          "shot": "close",
+          "description": "Black panel with small type.",
+          "caption": [
+            "Neither was true."
+          ]
+        },
+        {
+          "id": "p10-4",
+          "shot": "wide",
+          "description": "A hidden bunker in an abandoned transmission station: walls of notebooks, oscilloscopes tracing the frequency, records preserved in sealed cases. He works by lamp light, back to us.",
+          "characters": [
+            {
+              "name": "TAKEHEART (before the mask)",
+              "pose": "study_at_desk_back_to_camera",
+              "look": "hoodie, face kept in shadow"
+            }
+          ],
+          "caption": [
+            "He had entered isolation, preserving his knowledge, studying the evolution of the virus, and preparing for the moment when hip-hop would need him most.",
+            "He wasn't just protecting music.",
+            "He was protecting the art of thinking."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "chapter": "Chapter 4",
+      "layout": "wide-plus-3-small",
+      "panels": [
+        {
+          "id": "p11-1",
+          "shot": "wide",
+          "description": "Years later. The ruins of a forgotten city. A green signal light blinks from a buried station.",
+          "caption": [
+            "Years later, deep inside the ruins of a forgotten city, a signal emerged from an abandoned underground transmission station."
+          ]
+        },
+        {
+          "id": "p11-2",
+          "shot": "small, extreme close",
+          "description": "An oscilloscope line jumping in a heartbeat shape.",
+          "caption": [
+            "A heartbeat."
+          ],
+          "sfx": [
+            "ba-dum"
+          ]
+        },
+        {
+          "id": "p11-3",
+          "shot": "small, extreme close",
+          "description": "A gloved hand closing around a microphone.",
+          "caption": [
+            "A microphone."
+          ]
+        },
+        {
+          "id": "p11-4",
+          "shot": "small, extreme close",
+          "description": "A speaker cone shaking dust off as sound pushes out.",
+          "caption": [
+            "A voice."
+          ]
+        }
+      ],
+      "chapter_title": "THE LAST OF A DYING BREED"
+    },
+    {
+      "page": 12,
+      "chapter": "Chapter 4",
+      "layout": "splash",
+      "panels": [
+        {
+          "id": "p12-1",
+          "shot": "splash, low angle",
+          "description": "THE REVEAL. TAKEHEART rises out of the station hatch under a huge dying moon. Midnight-blue battle armor disguised as streetwear, hood up. The mask: broken black heart, the letter T. Match the 3D cover: looking down at the reader.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "hero_stand_look_down",
+              "model": "hero.glb",
+              "look": "masked",
+              "camera": "low, like the cover"
+            }
+          ],
+          "caption": [
+            "TAKEHEART had returned.",
+            "Dressed in midnight-blue battle armor disguised as streetwear, wearing a mask marked by a broken black heart, he emerged beneath the glow of a dying moon."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "chapter": "Chapter 4",
+      "layout": "tiers-2",
+      "panels": [
+        {
+          "id": "p13-1",
+          "shot": "close, triptych across the tier",
+          "description": "Three insets on the mask: the broken heart, the mask's edge, the letter T.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "head_detail",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "caption": [
+            "The broken heart represented every betrayal he had endured. The mask represented the emotions he could no longer afford to show. The letter T represented the name they tried to erase."
+          ]
+        },
+        {
+          "id": "p13-2",
+          "shot": "wide",
+          "description": "He turns his back on a ruined label building, its sign hanging.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "walk_away_from_building",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "caption": [
+            "He wasn't interested in rebuilding the industry.",
+            "He intended to destroy the system that destroyed the culture."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "chapter": "Chapter 4",
+      "layout": "grid-5-plus-wide",
+      "panels": [
+        {
+          "id": "p14-1",
+          "shot": "small",
+          "description": "Mission panel 1: him squaring up to a legend's silhouette in a battle circle.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "battle_ready",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "caption": [
+            "His mission was simple:",
+            "Challenge the remaining rap legends and expose the difference between reputation and ability."
+          ]
+        },
+        {
+          "id": "p14-2",
+          "shot": "small",
+          "description": "Mission panel 2: him pulling a lyricist out of a holding cell.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "reach_out_hand",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "caption": [
+            "Rescue the surviving lyricists who refuse to surrender their craft."
+          ]
+        },
+        {
+          "id": "p14-3",
+          "shot": "small",
+          "description": "Mission panel 3: a propaganda tower sparking and toppling, his silhouette in front.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "stand_silhouette",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "caption": [
+            "Destroy the propaganda towers broadcasting the Mumble Virus."
+          ]
+        },
+        {
+          "id": "p14-4",
+          "shot": "small",
+          "description": "Mission panel 4: an underground circle lit back up, crowd returning.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "mic_raised",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "caption": [
+            "Reignite the underground battle scene."
+          ]
+        },
+        {
+          "id": "p14-5",
+          "shot": "small",
+          "description": "Mission panel 5: notebooks and records passed hand to hand in a crowd.",
+          "caption": [
+            "Restore substance, originality, and intelligence to hip-hop."
+          ]
+        },
+        {
+          "id": "p14-6",
+          "shot": "wide",
+          "description": "He stands on a rooftop facing the city's towers in the distance.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "rooftop_stand",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "caption": [
+            "But there was one thing he understood better than anyone:",
+            "The greatest battle wasn't against another MC.",
+            "It was against a world that had forgotten how to listen."
+          ]
+        }
+      ],
+      "note": "Mission list kept as Johnny wrote it, one panel per item."
+    },
+    {
+      "page": 15,
+      "chapter": "Chapter 5",
+      "layout": "tiers-3",
+      "panels": [
+        {
+          "id": "p15-1",
+          "shot": "medium",
+          "description": "His fists, his mask and his mic laid on a table, all set aside.",
+          "caption": [
+            "TAKEHEART's greatest weapon was never his fists, his mask, or even his microphone."
+          ]
+        },
+        {
+          "id": "p15-2",
+          "shot": "close",
+          "description": "A brain made of interlocking lyrics and gears, glowing inside a silhouette of his head.",
+          "caption": [
+            "It was his mind."
+          ]
+        },
+        {
+          "id": "p15-3",
+          "shot": "wide",
+          "description": "Industry executives in a boardroom looking at a screen showing him, a shadow falling over them.",
+          "caption": [
+            "The same industry that rejected him had unknowingly created the very monster that would challenge its existence.",
+            "He had been deceived by idols, rejected by gatekeepers, betrayed by collaborators, and tested by legends.",
+            "But every disappointment became another brick in the foundation of his legacy."
+          ]
+        }
+      ],
+      "chapter_title": "DETENTION OF THE MIND"
+    },
+    {
+      "page": 16,
+      "chapter": "Chapter 5",
+      "layout": "tiers-3",
+      "panels": [
+        {
+          "id": "p16-1",
+          "shot": "medium",
+          "description": "He walks through the open doors the gatekeepers once held shut. The doors are torn off.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "walk_through_doorway",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "caption": [
+            "He no longer needed permission to be great.",
+            "He no longer needed the approval of the people who couldn't recognize greatness when it stood in front of them."
+          ]
+        },
+        {
+          "id": "p16-2",
+          "shot": "wide",
+          "description": "He climbs the broadcast tower from Page 1 as the frequency rings pulse.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "climb",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "caption": [
+            "He had survived the end of hip-hop.",
+            "Now he was coming to reclaim it."
+          ]
+        },
+        {
+          "id": "p16-3",
+          "shot": "medium",
+          "description": "The boardroom again, executives staring at blank screens.",
+          "caption": [
+            "They wanted a generation without substance.",
+            "They created a world without conscience.",
+            "But they forgot one thing..."
+          ]
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "chapter": "Closing",
+      "layout": "splash",
+      "panels": [
+        {
+          "id": "p17-1",
+          "shot": "splash",
+          "description": "Title page. TAKEHEART at the top of the tower, mic raised, moon behind, the city below. The title type sits under him.",
+          "characters": [
+            {
+              "name": "TAKEHEART",
+              "pose": "mic_raised_top_of_tower",
+              "model": "hero.glb",
+              "look": "masked"
+            }
+          ],
+          "note": "Title type: \"TAKEHEART\" / \"THE LAST HONEST MC\" / \"DETENTION OF THE MIND\". Quote at the foot: \"You can silence a voice. You can bury a legend. But you can't kill a message that refuses to die.\" Footer: \"TAKEHEART COMICS • ISSUE #001\"."
+        }
+      ]
+    }
+  ]
+}
